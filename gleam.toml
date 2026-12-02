@@ -1,5 +1,5 @@
 name = "formal"
-version = "3.0.1"
+version = "3.0.2"
 description = "Type safe HTML form decoding and validation!"
 licences = ["Apache-2.0"]
 repository = { type = "github", user = "lpil", repo = "formal" }
@@ -9,7 +9,7 @@ links = [
 ]
 
 [dependencies]
-gleam_stdlib = ">= 0.39.0 and < 2.0.0"
+gleam_stdlib = ">= 1.3.0 and < 2.0.0"
 gleam_time = ">= 1.3.0 and < 2.0.0"
 
 [dev-dependencies]

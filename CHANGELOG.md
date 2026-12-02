@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.0.2 - 2026-12-02
+
+- Updated for `gleam_stdlib` v1.3.0.
+
 ## v3.0.1 - 2026-03-09
 
 - Fixed a bug where `parse_optional` would fail when there are multiple blank

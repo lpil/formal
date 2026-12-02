@@ -638,9 +638,8 @@ fn time_parser(
 /// }
 /// ```
 ///
-pub const parse_date_time: Parser(#(calendar.Date, calendar.TimeOfDay)) = Parser(
-  date_time_parser,
-)
+pub const parse_date_time: Parser(#(calendar.Date, calendar.TimeOfDay)) =
+  Parser(date_time_parser)
 
 fn date_time_parser(
   inputs: List(String),
@@ -728,7 +727,7 @@ fn colour_parser(
   status: CheckingStatus,
 ) -> #(String, CheckingStatus, List(FieldError)) {
   use input <- value_parser(inputs, "", status, MustBeColour)
-  use <- bool.guard(string.byte_size(input) != 7, Error(Nil))
+  use <- bool.guard(string.code_unit_size(input) != 7, Error(Nil))
   case input {
     "#" <> hex -> {
       case bit_array.base16_decode(hex) {
