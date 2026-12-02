@@ -2,7 +2,6 @@ import formal/form.{type Form}
 import gleam/erlang/process
 import gleam/http.{Get, Post}
 import gleam/list
-import gleam/string_tree.{type StringTree}
 import lustre/attribute
 import lustre/element.{type Element}
 import lustre/element/html
@@ -94,7 +93,7 @@ fn signup_submit(req: Request) -> Response {
 }
 
 // Show a success page to the user
-fn success_page_view(data: Signup) -> StringTree {
+fn success_page_view(data: Signup) -> String {
   html.div([], [
     html.h1([], [element.text("Welcome " <> data.email)]),
     html.p([], [element.text("You have successfully signed up!")]),
@@ -107,7 +106,7 @@ fn success_page_view(data: Signup) -> StringTree {
 /// with rendering the label, input, and any errors.
 /// In a real application you'd likely want more sophisticated form field
 /// functions.
-fn signup_page_view(form: Form(Signup)) -> StringTree {
+fn signup_page_view(form: Form(Signup)) -> String {
   html.form([attribute.method("POST")], [
     field_input(form, "email", kind: "text", label: "Email"),
     field_input(form, "password", kind: "password", label: "Password"),
@@ -174,7 +173,7 @@ pub fn middleware(
   handler(req)
 }
 
-fn page_layout_view(content: Element(b)) -> StringTree {
+fn page_layout_view(content: Element(b)) -> String {
   html.html([attribute.attribute("lang", "en")], [
     html.head([], [
       html.meta([attribute.attribute("charset", "utf-8")]),
@@ -213,5 +212,5 @@ input[type=checkbox] + small {
       ]),
     ]),
   ])
-  |> element.to_document_string_tree
+  |> element.to_document_string
 }
