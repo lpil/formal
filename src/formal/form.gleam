@@ -105,7 +105,7 @@ type CheckingStatus {
 ///     form.parse_string
 ///     |> form.check_not_empty
 ///   })
-///   use name <- form.field("age", form.parse_int)
+///   use age <- form.field("age", form.parse_int)
 ///   form.success(Person(name:, age:))
 /// }
 /// let form = form.new(schema)
